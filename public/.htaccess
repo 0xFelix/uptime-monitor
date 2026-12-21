@@ -1,0 +1,21 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Some PHP setups (FastCGI) drop the Authorization header; pass it on.
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
+
+# Hidden files (.htaccess, editor leftovers)
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+# PHP pages send their own headers (incl. the HTTPS redirect and HSTS).
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js)$">
+    Header set X-Content-Type-Options "nosniff"
+  </FilesMatch>
+</IfModule>

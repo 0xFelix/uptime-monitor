@@ -1,0 +1,6 @@
+# Only needed when the document root is the app directory instead of public/:
+# serves everything from public/ and blocks the rest.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

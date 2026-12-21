@@ -1,0 +1,11 @@
+parameters:
+    level: 8
+    paths:
+        - bin
+        - config/config.example.php
+        - public
+        - src
+        - tests
+    ignoreErrors:
+        # PDO runs with ERRMODE_EXCEPTION, so query() throws instead of returning false.
+        - '#Cannot call method \w+\(\) on PDOStatement\|false\.#'

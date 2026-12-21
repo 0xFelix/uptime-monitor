@@ -1,0 +1,15 @@
+# Real config and secrets never go into the repo
+/config/config.php
+/deploy.env
+
+# Runtime data
+/data/*
+!/data/.htaccess
+
+# Dependencies and build output
+/vendor/
+/build/
+/.phpunit.cache/
+
+# Local agent state
+.claude/
